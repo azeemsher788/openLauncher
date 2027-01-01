@@ -74,6 +74,8 @@
         <item quantity="other">%1$d éléments sur l\'accueil</item>
     </plurals>
     <string name="settings_favorites_display_mode">Affichage des favoris</string>
+    <string name="settings_favorites_grid">Grille des favoris de l\'accueil</string>
+    <string name="settings_favorites_grid_desc">Afficher les favoris de l\'accueil dans une grille compacte plutôt qu\'en lignes.</string>
     <string name="settings_drawer_display_mode">Affichage de la liste</string>
     <string name="settings_search_display_mode">Affichage de la recherche</string>
     <string name="favorites_display_default">Par défaut</string>
@@ -188,6 +190,8 @@
     <string name="settings_web_search_engine">Moteur de recherche Web</string>
     <string name="settings_enable_notif_access">Activer l\'accès aux notifications</string>
     <string name="settings_icon_pack">Pack d\'icônes</string>
+    <string name="settings_quick_chip_labels">Afficher les libellés des actions rapides</string>
+    <string name="settings_quick_chip_labels_desc">Afficher ou masquer le texte des actions rapides de l\'accueil sans modifier la sélection.</string>
     <string name="icon_pack_system_default">Celui du système</string>
     <string name="icon_pack_builtin_outline">Contour (intégré)</string>
     <string name="icon_pack_builtin_outline_desc">Icônes blanches minimalistes en contour</string>
@@ -215,6 +219,11 @@
     <string name="settings_home_text_size">Texte de l\'accueil</string>
     <string name="settings_drawer_text_size">Texte de la liste</string>
     <string name="settings_text_size_sp_value">%1$d sp</string>
+    <string name="settings_separate_icon_sizes">Tailles d\'icônes distinctes pour l\'accueil et la liste</string>
+    <string name="settings_separate_icon_sizes_desc">Définir séparément la taille des icônes sur l\'accueil et dans la liste.</string>
+    <string name="settings_home_icon_size">Taille des icônes de l\'accueil</string>
+    <string name="settings_drawer_icon_size">Taille des icônes de la liste</string>
+    <string name="settings_icon_size_dp_value">%1$d dp</string>
     <string name="settings_wallpaper_dim">Assombrir le fond d\'écran</string>
     <string name="settings_off">Désactivé</string>
     <string name="settings_wallpaper_dim_desc">Ajoute un voile sombre sur le fond d\'écran pour améliorer la lisibilité</string>
@@ -840,6 +849,7 @@
     <string name="settings_keywords_font">caractères, typographie, font</string>
     <string name="settings_keywords_text_size">grand, petit, zoom, échelle</string>
     <string name="settings_keywords_icons">outline, monochrome, contour</string>
+    <string name="settings_keywords_quick_chip_labels">actions rapides, texte des actions</string>
     <string name="settings_keywords_wallpaper">image, photo, arrière-plan</string>
     <string name="settings_keywords_margin">marge, espace, retrait</string>
     <string name="settings_keywords_clock_format">24 heures, 12 heures, 24h, 12h, AM, PM</string>

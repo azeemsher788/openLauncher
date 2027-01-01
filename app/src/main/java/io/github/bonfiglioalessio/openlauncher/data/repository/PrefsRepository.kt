@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.github.bonfiglioalessio.openlauncher.data.model.APP_ICON_BASE_DP
 import io.github.bonfiglioalessio.openlauncher.data.model.APP_LABEL_BASE_SP
 import io.github.bonfiglioalessio.openlauncher.data.model.DEFAULT_QUICK_BUTTON_LONG_PRESS
 import io.github.bonfiglioalessio.openlauncher.data.model.DEFAULT_QUICK_BUTTON_SWIPE_UP
@@ -24,9 +25,10 @@ import io.github.bonfiglioalessio.openlauncher.data.model.DEFAULT_WALLPAPER_NIGH
 import io.github.bonfiglioalessio.openlauncher.data.model.DEFAULT_WALLPAPER_NIGHT_DIM_START_MINUTES
 import io.github.bonfiglioalessio.openlauncher.data.model.WIDGET_CORNER_RADIUS_AUTO
 import io.github.bonfiglioalessio.openlauncher.data.model.areaTextSpForScale
+import io.github.bonfiglioalessio.openlauncher.data.model.clampAreaIconSizeDp
+import io.github.bonfiglioalessio.openlauncher.data.model.clampAreaTextSp
 import io.github.bonfiglioalessio.openlauncher.data.model.defaultHomeSwipeAction
 import io.github.bonfiglioalessio.openlauncher.data.model.parseHomeSwipeAction
-import io.github.bonfiglioalessio.openlauncher.data.model.clampAreaTextSp
 import io.github.bonfiglioalessio.openlauncher.data.model.clampTextScalePercent
 import io.github.bonfiglioalessio.openlauncher.data.model.clampTimeOfDayMinutes
 import io.github.bonfiglioalessio.openlauncher.data.model.clampWallpaperDimPercent
@@ -91,6 +93,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlin.math.roundToInt
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -132,6 +135,10 @@ data class HomePrefs(
     val separateTextSizes: Boolean = false,
     val homeTextSizeSp: Int = APP_LABEL_BASE_SP,
     val drawerTextSizeSp: Int = APP_LABEL_BASE_SP,
+    val separateIconSizes: Boolean = false,
+    val homeIconSizeDp: Int = APP_ICON_BASE_DP,
+    val drawerIconSizeDp: Int = APP_ICON_BASE_DP,
+    val homeFavoritesGrid: Boolean = false,
     val showMediaWidget: Boolean = true,
     /** Style of the built-in media card: the compact pill ([MediaWidgetStyle.DEFAULT]) or the expanded card. */
     val mediaWidgetStyle: String = MediaWidgetStyle.DEFAULT.id,
@@ -190,6 +197,7 @@ data class HomePrefs(
     val swipeLeftAction: String? = null,
     val showHomeWidgets: Boolean = true,
     val showQuickChips: Boolean = false,
+    val showQuickChipLabels: Boolean = true,
     val quickChips: List<QuickChip> = DEFAULT_QUICK_CHIPS,
     val quickChipsPlacement: String = QuickChipsPlacement.BOTTOM.id,
     val quickChipsShape: String = QuickChipsShape.ROUNDED.id,
@@ -310,6 +318,14 @@ data class HomePrefs(
     val resolvedStandbyNightMode: StandbyNightMode
         get() = StandbyNightMode.fromId(standbyNightMode)
 
+    fun resolvedHomeIconSizeDp(wideScale: Float): Int =
+        if (separateIconSizes) clampAreaIconSizeDp(homeIconSizeDp)
+        else (APP_ICON_BASE_DP * wideScale).roundToInt()
+
+    fun resolvedDrawerIconSizeDp(wideScale: Float): Int =
+        if (separateIconSizes) clampAreaIconSizeDp(drawerIconSizeDp)
+        else (APP_ICON_BASE_DP * wideScale).roundToInt()
+
     fun resolvedSwipe(direction: HomeSwipeDirection): QuickButtonAction {
         val stored = when (direction) {
             HomeSwipeDirection.UP -> swipeUpAction
@@ -372,6 +388,10 @@ class PrefsRepository internal constructor(
         val HOME_TEXT_SIZE_SP = intPreferencesKey("home_text_size_sp")
         /** App-name size in the drawer, in sp; unset follows [TEXT_SIZE_SCALE]. */
         val DRAWER_TEXT_SIZE_SP = intPreferencesKey("drawer_text_size_sp")
+        val SEPARATE_ICON_SIZES = booleanPreferencesKey("separate_icon_sizes")
+        val HOME_ICON_SIZE_DP = intPreferencesKey("home_icon_size_dp")
+        val DRAWER_ICON_SIZE_DP = intPreferencesKey("drawer_icon_size_dp")
+        val HOME_FAVORITES_GRID = booleanPreferencesKey("home_favorites_grid")
         val SHOW_MEDIA_WIDGET = booleanPreferencesKey("show_media_widget")
         val MEDIA_WIDGET_STYLE = stringPreferencesKey("media_widget_style")
         val MEDIA_WIDGET_HEIGHT = stringPreferencesKey("media_widget_height")
@@ -433,6 +453,7 @@ class PrefsRepository internal constructor(
         val CUSTOM_APP_ICONS = stringSetPreferencesKey("custom_app_icons")
         val SHOW_HOME_WIDGETS = booleanPreferencesKey("show_home_widgets")
         val SHOW_QUICK_CHIPS = booleanPreferencesKey("show_quick_chips")
+        val SHOW_QUICK_CHIP_LABELS = booleanPreferencesKey("show_quick_chip_labels")
         val QUICK_CHIPS_RAW = stringPreferencesKey("quick_chips_raw")
         val QUICK_CHIPS_PLACEMENT = stringPreferencesKey("quick_chips_placement")
         val QUICK_CHIPS_SHAPE = stringPreferencesKey("quick_chips_shape")
@@ -563,6 +584,10 @@ class PrefsRepository internal constructor(
             separateTextSizes = p[SEPARATE_TEXT_SIZES] ?: false,
             homeTextSizeSp = p[HOME_TEXT_SIZE_SP]?.let(::clampAreaTextSp) ?: areaTextSpForScale(textScale),
             drawerTextSizeSp = p[DRAWER_TEXT_SIZE_SP]?.let(::clampAreaTextSp) ?: areaTextSpForScale(textScale),
+            separateIconSizes = p[SEPARATE_ICON_SIZES] ?: false,
+            homeIconSizeDp = p[HOME_ICON_SIZE_DP]?.let(::clampAreaIconSizeDp) ?: APP_ICON_BASE_DP,
+            drawerIconSizeDp = p[DRAWER_ICON_SIZE_DP]?.let(::clampAreaIconSizeDp) ?: APP_ICON_BASE_DP,
+            homeFavoritesGrid = p[HOME_FAVORITES_GRID] ?: false,
             showMediaWidget = p[SHOW_MEDIA_WIDGET] ?: true,
             mediaWidgetStyle = MediaWidgetStyle.fromId(p[MEDIA_WIDGET_STYLE]).id,
             mediaWidgetHeight = MediaWidgetHeight.fromId(p[MEDIA_WIDGET_HEIGHT]).id,
@@ -627,6 +652,7 @@ class PrefsRepository internal constructor(
             swipeLeftAction = parseHomeSwipeAction(p[SWIPE_LEFT_ACTION])?.toStorageValue(),
             showHomeWidgets = p[SHOW_HOME_WIDGETS] ?: true,
             showQuickChips = p[SHOW_QUICK_CHIPS] ?: false,
+            showQuickChipLabels = p[SHOW_QUICK_CHIP_LABELS] ?: true,
             quickChips = parseQuickChips(p[QUICK_CHIPS_RAW]),
             quickChipsPlacement = QuickChipsPlacement.fromId(p[QUICK_CHIPS_PLACEMENT]).id,
             quickChipsShape = QuickChipsShape.fromId(p[QUICK_CHIPS_SHAPE]).id,
@@ -743,6 +769,36 @@ class PrefsRepository internal constructor(
 
     suspend fun setDrawerTextSizeSp(sp: Int) {
         dataStore.edit { it[DRAWER_TEXT_SIZE_SP] = clampAreaTextSp(sp) }
+    }
+
+    suspend fun setSeparateIconSizes(
+        enabled: Boolean,
+        homeSizeDp: Int = APP_ICON_BASE_DP,
+        drawerSizeDp: Int = APP_ICON_BASE_DP,
+    ) {
+        dataStore.edit { prefs ->
+            prefs[SEPARATE_ICON_SIZES] = enabled
+            if (enabled) {
+                if (prefs[HOME_ICON_SIZE_DP] == null) {
+                    prefs[HOME_ICON_SIZE_DP] = clampAreaIconSizeDp(homeSizeDp)
+                }
+                if (prefs[DRAWER_ICON_SIZE_DP] == null) {
+                    prefs[DRAWER_ICON_SIZE_DP] = clampAreaIconSizeDp(drawerSizeDp)
+                }
+            }
+        }
+    }
+
+    suspend fun setHomeIconSizeDp(sizeDp: Int) {
+        dataStore.edit { it[HOME_ICON_SIZE_DP] = clampAreaIconSizeDp(sizeDp) }
+    }
+
+    suspend fun setDrawerIconSizeDp(sizeDp: Int) {
+        dataStore.edit { it[DRAWER_ICON_SIZE_DP] = clampAreaIconSizeDp(sizeDp) }
+    }
+
+    suspend fun setHomeFavoritesGrid(enabled: Boolean) {
+        dataStore.edit { it[HOME_FAVORITES_GRID] = enabled }
     }
 
     suspend fun setShowMediaWidget(show: Boolean) {
@@ -996,6 +1052,10 @@ class PrefsRepository internal constructor(
 
     suspend fun setShowQuickChips(show: Boolean) {
         dataStore.edit { it[SHOW_QUICK_CHIPS] = show }
+    }
+
+    suspend fun setShowQuickChipLabels(show: Boolean) {
+        dataStore.edit { it[SHOW_QUICK_CHIP_LABELS] = show }
     }
 
     suspend fun setQuickChips(chips: List<QuickChip>) {

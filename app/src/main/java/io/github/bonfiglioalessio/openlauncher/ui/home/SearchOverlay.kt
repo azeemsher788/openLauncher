@@ -154,6 +154,7 @@ fun SearchOverlay(
     onFileClick: (SearchFile) -> Unit = {},
     showIcons: Boolean = true,
     showLabels: Boolean = true,
+    iconSize: Dp = 32.dp,
 ) {
     val effectiveShowLabels = showLabels || !showIcons
     val context = LocalContext.current
@@ -500,6 +501,7 @@ fun SearchOverlay(
                             }
                             AppRow(
                                 app = suggestion.app,
+                                iconSize = iconSize,
                                 subtitle = if (effectiveShowLabels) resolvedSubtitle else null,
                                 dimmed = suggestion.app.isProfilePaused,
                                 showIcon = showIcons,
@@ -739,6 +741,7 @@ fun SearchOverlay(
                         ).joinToString(" · ").ifEmpty { null }
                         AppRow(
                             app = app,
+                            iconSize = iconSize,
                             subtitle = if (effectiveShowLabels) resolvedSubtitle else null,
                             dimmed = app.isProfilePaused,
                             showIcon = showIcons,
@@ -830,6 +833,7 @@ fun SearchOverlay(
                                     else -> null
                                 },
                             ).joinToString(" · "),
+                            iconSize = iconSize,
                             showIcon = showIcons,
                             showLabel = showLabels,
                             onClick = {

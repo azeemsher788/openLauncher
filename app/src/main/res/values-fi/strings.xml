@@ -72,6 +72,8 @@
         <item quantity="other">%1$d kohdetta aloitusnäytössä</item>
     </plurals>
     <string name="settings_favorites_display_mode">Suosikkien näyttötapa</string>
+    <string name="settings_favorites_grid">Aloitusnäytön suosikkiruudukko</string>
+    <string name="settings_favorites_grid_desc">Näytä aloitusnäytön suosikit tiiviinä kuvakeruudukkona rivien sijaan.</string>
     <string name="settings_drawer_display_mode">Sovellusluettelon näyttötapa</string>
     <string name="settings_search_display_mode">Haun näyttötapa</string>
     <string name="favorites_display_default">Oletus</string>
@@ -184,6 +186,8 @@
     <string name="settings_web_search_engine">Verkkohakukone</string>
     <string name="settings_enable_notif_access">Ota ilmoitusten käyttöoikeus käyttöön</string>
     <string name="settings_icon_pack">Kuvakepaketti</string>
+    <string name="settings_quick_chip_labels">Näytä pikapainikkeiden nimet</string>
+    <string name="settings_quick_chip_labels_desc">Näytä tai piilota aloitusnäytön pikapainikkeiden teksti muuttamatta valittuja painikkeita.</string>
     <string name="icon_pack_system_default">Järjestelmän oletus</string>
     <string name="icon_pack_builtin_outline">Ääriviiva (sisäänrakennettu)</string>
     <string name="icon_pack_builtin_outline_desc">Pelkistetyt valkoiset ääriviivakuvakkeet</string>
@@ -211,6 +215,11 @@
     <string name="settings_home_text_size">Aloitusnäytön teksti</string>
     <string name="settings_drawer_text_size">Sovellusluettelon teksti</string>
     <string name="settings_text_size_sp_value">%1$d sp</string>
+    <string name="settings_separate_icon_sizes">Eri kuvakekoot aloitusnäytölle ja sovellusluettelolle</string>
+    <string name="settings_separate_icon_sizes_desc">Valitse kuvakkeiden koko erikseen aloitusnäytölle ja sovellusluettelolle.</string>
+    <string name="settings_home_icon_size">Aloitusnäytön kuvakekoko</string>
+    <string name="settings_drawer_icon_size">Sovellusluettelon kuvakekoko</string>
+    <string name="settings_icon_size_dp_value">%1$d dp</string>
     <string name="settings_wallpaper_dim">Tummenna taustakuvaa</string>
     <string name="settings_off">Pois</string>
     <string name="settings_wallpaper_dim_desc">Lisää taustakuvan päälle tumman kerroksen luettavuuden parantamiseksi</string>
@@ -825,6 +834,7 @@
     <string name="settings_keywords_font">kirjasin, typografia, font</string>
     <string name="settings_keywords_text_size">suuri, pieni, zoomaus, skaala</string>
     <string name="settings_keywords_icons">outline, yksivärinen, ääriviiva</string>
+    <string name="settings_keywords_quick_chip_labels">pikapainikkeet, painikkeen teksti</string>
     <string name="settings_keywords_wallpaper">tausta, valokuva, kuva</string>
     <string name="settings_keywords_margin">marginaali, tila, sisennys</string>
     <string name="settings_keywords_clock_format">24 tuntia, 12 tuntia, 24h, 12h, AM, PM</string>

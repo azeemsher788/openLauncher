@@ -72,6 +72,8 @@
         <item quantity="other">%1$d itens na tela inicial</item>
     </plurals>
     <string name="settings_favorites_display_mode">Modo de exibição dos favoritos</string>
+    <string name="settings_favorites_grid">Grade de favoritos na tela inicial</string>
+    <string name="settings_favorites_grid_desc">Organize os favoritos da tela inicial em uma grade compacta em vez de linhas.</string>
     <string name="settings_drawer_display_mode">Modo de exibição da gaveta</string>
     <string name="settings_search_display_mode">Modo de exibição da busca</string>
     <string name="favorites_display_default">Padrão</string>
@@ -184,6 +186,8 @@
     <string name="settings_web_search_engine">Mecanismo de busca na web</string>
     <string name="settings_enable_notif_access">Ativar acesso a notificações</string>
     <string name="settings_icon_pack">Pacote de ícones</string>
+    <string name="settings_quick_chip_labels">Mostrar rótulos dos atalhos rápidos</string>
+    <string name="settings_quick_chip_labels_desc">Mostre ou oculte o texto dos atalhos rápidos da tela inicial sem alterar os itens selecionados.</string>
     <string name="icon_pack_system_default">Padrão do sistema</string>
     <string name="icon_pack_builtin_outline">Outline (integrado)</string>
     <string name="icon_pack_builtin_outline_desc">Ícones minimalistas brancos em contorno</string>
@@ -211,6 +215,11 @@
     <string name="settings_home_text_size">Texto da tela inicial</string>
     <string name="settings_drawer_text_size">Texto da gaveta</string>
     <string name="settings_text_size_sp_value">%1$d sp</string>
+    <string name="settings_separate_icon_sizes">Tamanhos de ícones separados para tela inicial e gaveta</string>
+    <string name="settings_separate_icon_sizes_desc">Defina separadamente o tamanho dos ícones na tela inicial e na gaveta.</string>
+    <string name="settings_home_icon_size">Tamanho do ícone da tela inicial</string>
+    <string name="settings_drawer_icon_size">Tamanho do ícone da gaveta</string>
+    <string name="settings_icon_size_dp_value">%1$d dp</string>
     <string name="settings_wallpaper_dim">Escurecer papel de parede</string>
     <string name="settings_off">Desativado</string>
     <string name="settings_wallpaper_dim_desc">Adiciona uma película escura sobre o papel de parede para melhorar a legibilidade</string>
@@ -826,6 +835,7 @@
     <string name="settings_keywords_font">letra, tipografia, font</string>
     <string name="settings_keywords_text_size">grande, pequeno, zoom, escala</string>
     <string name="settings_keywords_icons">outline, monocromático, contorno</string>
+    <string name="settings_keywords_quick_chip_labels">atalhos rápidos, texto do atalho</string>
     <string name="settings_keywords_wallpaper">imagem, foto, wallpaper</string>
     <string name="settings_keywords_margin">margem, espaço, recuo</string>
     <string name="settings_keywords_clock_format">24 horas, 12 horas, 24h, 12h, AM, PM</string>

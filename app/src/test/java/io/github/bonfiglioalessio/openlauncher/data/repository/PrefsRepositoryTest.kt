@@ -124,6 +124,7 @@ class PrefsRepositoryTest {
             assertNull(prefs.swipeLeftAction)
             assertTrue(prefs.showHomeWidgets)
             assertFalse(prefs.showQuickChips)
+            assertTrue(prefs.showQuickChipLabels)
             assertEquals(DEFAULT_QUICK_CHIPS, prefs.quickChips)
             assertFalse(prefs.showWeather)
             assertEquals(WeatherTempUnit.AUTO, prefs.resolvedWeatherTempUnit)
@@ -393,6 +394,37 @@ class PrefsRepositoryTest {
         }
 
     @Test
+    fun `Home and drawer icon sizes can be set independently and favorites can use a grid`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val repo = createRepo(backgroundScope)
+            val defaults = repo.homePrefs.first()
+            assertFalse(defaults.separateIconSizes)
+            assertEquals(40, defaults.resolvedHomeIconSizeDp(1.25f))
+            assertFalse(defaults.homeFavoritesGrid)
+
+            repo.setSeparateIconSizes(true)
+            repo.setHomeIconSizeDp(48)
+            repo.setDrawerIconSizeDp(24)
+            repo.setHomeFavoritesGrid(true)
+            val separate = repo.homePrefs.first()
+            assertTrue(separate.separateIconSizes)
+            assertEquals(48, separate.resolvedHomeIconSizeDp(1.25f))
+            assertEquals(24, separate.resolvedDrawerIconSizeDp(1.25f))
+            assertTrue(separate.homeFavoritesGrid)
+
+            repo.setHomeIconSizeDp(1)
+            repo.setDrawerIconSizeDp(100)
+            val clamped = repo.homePrefs.first()
+            assertEquals(16, clamped.homeIconSizeDp)
+            assertEquals(64, clamped.drawerIconSizeDp)
+
+            repo.setSeparateIconSizes(false)
+            val shared = repo.homePrefs.first()
+            assertEquals(40, shared.resolvedHomeIconSizeDp(1.25f))
+            assertEquals(40, shared.resolvedDrawerIconSizeDp(1.25f))
+        }
+
+    @Test
     fun `app text size accepts up to 150 percent`() =
         runTest(UnconfinedTestDispatcher()) {
             val repo = createRepo(backgroundScope)
@@ -579,6 +611,26 @@ class PrefsRepositoryTest {
             assertEquals(QuickChipsShape.ROUNDED, third.resolvedQuickChipsShape)
             assertEquals(QuickChipsAlignment.CENTER, third.resolvedQuickChipsAlignment)
             assertEquals(QuickChipsDisplayMode.DEFAULT, third.resolvedQuickChipsDisplayMode)
+        }
+
+    @Test
+    fun `quick chip label visibility is independent from selected chip style`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val repo = createRepo(backgroundScope)
+            repo.setQuickChipsStyle(
+                placement = QuickChipsPlacement.BOTTOM,
+                shape = QuickChipsShape.ROUNDED,
+                alignment = QuickChipsAlignment.START,
+                displayMode = QuickChipsDisplayMode.DEFAULT,
+            )
+
+            repo.setShowQuickChipLabels(false)
+            val hidden = repo.homePrefs.first()
+            assertFalse(hidden.showQuickChipLabels)
+            assertEquals(QuickChipsDisplayMode.DEFAULT, hidden.resolvedQuickChipsDisplayMode)
+
+            repo.setShowQuickChipLabels(true)
+            assertTrue(repo.homePrefs.first().showQuickChipLabels)
         }
 
     @Test

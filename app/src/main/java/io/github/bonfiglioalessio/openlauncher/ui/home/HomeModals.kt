@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.bonfiglioalessio.openlauncher.LocalShortcutActionController
@@ -813,6 +814,7 @@ internal fun HomeSearchLayer(
     showIcons: Boolean = true,
     onOpenSheet: (SettingsSheet) -> Unit,
     showLabels: Boolean = true,
+    iconSize: Dp = 32.dp,
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -831,6 +833,7 @@ internal fun HomeSearchLayer(
         hiddenAppKeys = hiddenAppKeys,
         showIcons = showIcons,
         showLabels = showLabels,
+        iconSize = iconSize,
         onQueryChange = { viewModel.updateSearchQuery(it) },
         onAppClick = onLaunchApp,
         onAppLongClick = onAppLongClick,

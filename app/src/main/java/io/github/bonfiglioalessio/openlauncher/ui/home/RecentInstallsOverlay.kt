@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.bonfiglioalessio.openlauncher.R
 import io.github.bonfiglioalessio.openlauncher.data.model.AppInfo
@@ -54,6 +55,7 @@ fun RecentInstallsOverlay(
     modifier: Modifier = Modifier,
     showIcons: Boolean = true,
     showLabels: Boolean = true,
+    iconSize: Dp = 32.dp,
 ) {
     BackHandler(onBack = onBack)
     val density = LocalDensity.current
@@ -125,6 +127,7 @@ fun RecentInstallsOverlay(
                 ) { app ->
                     AppRow(
                         app = app,
+                        iconSize = iconSize,
                         showIcon = showIcons,
                         showLabel = showLabels,
                         fillWidth = fillRowWidth,

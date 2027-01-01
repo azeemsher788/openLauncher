@@ -148,13 +148,14 @@ fun QuickChipsRow(
     shape: QuickChipsShape = QuickChipsShape.ROUNDED,
     alignment: QuickChipsAlignment = QuickChipsAlignment.START,
     displayMode: QuickChipsDisplayMode = QuickChipsDisplayMode.DEFAULT,
+    showLabels: Boolean = true,
 ) {
     if (chips.isEmpty()) return
 
     val haptic = LocalHapticFeedback.current
     val chipShape = resolveQuickChipCornerShape(shape)
-    val showIcon = displayMode.showIcon
-    val showText = displayMode.showText
+    val showText = displayMode.showText && showLabels
+    val showIcon = displayMode.showIcon || !showLabels
     val horizontalChipPadding = when {
         !showText -> 10.dp
         shape == QuickChipsShape.PILL -> 12.dp

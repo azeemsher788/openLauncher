@@ -73,6 +73,8 @@
         <item quantity="other">%1$d elementos en Inicio</item>
     </plurals>
     <string name="settings_favorites_display_mode">Modo de visualización de favoritos</string>
+    <string name="settings_favorites_grid">Cuadrícula de favoritos en inicio</string>
+    <string name="settings_favorites_grid_desc">Organiza los favoritos de inicio en una cuadrícula compacta en lugar de filas.</string>
     <string name="settings_drawer_display_mode">Modo de visualización del cajón</string>
     <string name="settings_search_display_mode">Modo de visualización de búsqueda</string>
     <string name="favorites_display_default">Predeterminado</string>
@@ -187,6 +189,8 @@
     <string name="settings_web_search_engine">Buscador web</string>
     <string name="settings_enable_notif_access">Activar acceso a notificaciones</string>
     <string name="settings_icon_pack">Paquete de iconos</string>
+    <string name="settings_quick_chip_labels">Mostrar etiquetas de chips rápidos</string>
+    <string name="settings_quick_chip_labels_desc">Muestra u oculta el texto de los chips rápidos de inicio sin cambiar los chips seleccionados.</string>
     <string name="icon_pack_system_default">Predeterminado del sistema</string>
     <string name="icon_pack_builtin_outline">Contorno (integrado)</string>
     <string name="icon_pack_builtin_outline_desc">Iconos minimalistas blancos de contorno</string>
@@ -214,6 +218,11 @@
     <string name="settings_home_text_size">Texto de inicio</string>
     <string name="settings_drawer_text_size">Texto del cajón</string>
     <string name="settings_text_size_sp_value">%1$d sp</string>
+    <string name="settings_separate_icon_sizes">Tamaños de iconos distintos para inicio y cajón</string>
+    <string name="settings_separate_icon_sizes_desc">Elige por separado el tamaño de los iconos en inicio y en el cajón.</string>
+    <string name="settings_home_icon_size">Tamaño de icono de inicio</string>
+    <string name="settings_drawer_icon_size">Tamaño de icono del cajón</string>
+    <string name="settings_icon_size_dp_value">%1$d dp</string>
     <string name="settings_wallpaper_dim">Atenuar fondo de pantalla</string>
     <string name="settings_off">Desactivado</string>
     <string name="settings_wallpaper_dim_desc">Añade un velo oscuro sobre el fondo para mejorar la legibilidad</string>
@@ -835,6 +844,7 @@
     <string name="settings_keywords_font">letra, tipografía, font</string>
     <string name="settings_keywords_text_size">grande, pequeño, zoom, escala</string>
     <string name="settings_keywords_icons">outline, monocromo, contorno</string>
+    <string name="settings_keywords_quick_chip_labels">chips rápidos, acciones rápidas, texto del chip</string>
     <string name="settings_keywords_wallpaper">imagen, foto, wallpaper</string>
     <string name="settings_keywords_margin">margen, espacio, sangría</string>
     <string name="settings_keywords_clock_format">24 horas, 12 horas, 24h, 12h, AM, PM</string>

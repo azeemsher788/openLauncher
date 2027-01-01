@@ -85,6 +85,7 @@ import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.zIndex
@@ -799,12 +800,20 @@ internal fun HomeScreen(
         homePrefs.assistantSearchEngine,
         homePrefs.assistantAppKey,
         wideLayout.iconScale,
+        homePrefs.separateIconSizes,
+        homePrefs.homeIconSizeDp,
+        homePrefs.drawerIconSizeDp,
     ) {
         if (!prefsLoaded || !iconPackSynced || syncedIconPackPref != homePrefs.iconPackPackage) {
             return@LaunchedEffect
         }
         if (homeEntries.isEmpty() && appIndex.flatRows.isEmpty()) return@LaunchedEffect
-        val sizePx = with(density) { (32f * wideLayout.iconScale).dp.roundToPx() }
+        val homeSizePx = with(density) {
+            homePrefs.resolvedHomeIconSizeDp(wideLayout.iconScale).dp.roundToPx()
+        }
+        val drawerSizePx = with(density) {
+            homePrefs.resolvedDrawerIconSizeDp(wideLayout.iconScale).dp.roundToPx()
+        }
         val densityDpi = resources.displayMetrics.densityDpi
         val launcherApps = context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
         val packageManager = context.packageManager
@@ -841,7 +850,7 @@ internal fun HomeScreen(
                     activityClassName = resolved.activityClassName,
                     userHandle = resolved.userHandle,
                     userSerialNumber = resolved.userSerialNumber,
-                    sizePx = sizePx,
+                    sizePx = homeSizePx,
                     densityDpi = densityDpi,
                     packageManager = packageManager,
                     appLabel = resolved.systemLabel,
@@ -860,7 +869,7 @@ internal fun HomeScreen(
             AppIconCache.prewarmAll(
                 launcherApps = launcherApps,
                 apps = allDrawerApps,
-                sizePx = sizePx,
+                sizePx = drawerSizePx,
                 densityDpi = densityDpi,
                 packageManager = packageManager,
             )
@@ -1390,6 +1399,7 @@ internal fun HomeScreen(
                     shape = homePrefs.resolvedQuickChipsShape,
                     alignment = homePrefs.resolvedQuickChipsAlignment,
                     displayMode = homePrefs.resolvedQuickChipsDisplayMode,
+                    showLabels = homePrefs.showQuickChipLabels,
                     contentPadding = padding,
                     onActionClick = { action ->
                         when (action) {
@@ -1447,7 +1457,7 @@ internal fun HomeScreen(
             val containerHeightDp = with(density) { containerSize.height.toDp() }
             val fillRowWidth = wideLayout.twoColumnActive ||
                 shouldFillRowWidth(with(density) { containerSize.width.toDp() })
-            val homeIconSize = (32f * wideLayout.iconScale).dp
+            val homeIconSize = homePrefs.resolvedHomeIconSizeDp(wideLayout.iconScale).dp
             val safeTopInsets = if (homePrefs.hideStatusBar) {
                 WindowInsets.displayCutout
             } else {
@@ -1679,7 +1689,7 @@ internal fun HomeScreen(
                     } else {
                         val sorting = modals.sortFavoritesMode
                         val noOp: () -> Unit = {}
-                        val renderEntry: @Composable (HomeEntry) -> Unit = { entry ->
+                        val renderEntry: @Composable (HomeEntry, Boolean) -> Unit = { entry, iconGrid ->
                             when (entry) {
                                 is HomeEntry.App -> {
                                     val resolved = entry.appInfo
@@ -1692,8 +1702,8 @@ internal fun HomeScreen(
                                         app = resolved,
                                         badgeCount = notifCount,
                                         notifications = inlineNotifications[resolved.appKey].orEmpty(),
-                                        inlineEnabled = homePrefs.inlineNotificationsFavorites && !sorting,
-                                        expanded = resolved.appKey in expandedFavoriteKeys,
+                                        inlineEnabled = homePrefs.inlineNotificationsFavorites && !sorting && !iconGrid,
+                                        expanded = !iconGrid && resolved.appKey in expandedFavoriteKeys,
                                         onExpandedChange = { open ->
                                             expandedFavoriteKeys = if (open) {
                                                 expandedFavoriteKeys + resolved.appKey
@@ -1704,8 +1714,8 @@ internal fun HomeScreen(
                                         actions = inlineNotificationActions,
                                         nowMillis = nowMillis,
                                         showIcon = homePrefs.showFavoriteIcons,
-                                        showLabel = homePrefs.showFavoriteLabels,
-                                        fillWidth = fillRowWidth,
+                                        showLabel = homePrefs.showFavoriteLabels && !iconGrid,
+                                        fillWidth = if (iconGrid) false else fillRowWidth,
                                         iconSize = homeIconSize,
                                         onClick = if (sorting) noOp else { { launchApp(resolved, false) } },
                                         onLongClick = if (sorting) {
@@ -1725,7 +1735,7 @@ internal fun HomeScreen(
                                             }
                                         },
                                         swipeDirection = if (homePrefs.leftHandMode) -1f else 1f,
-                                        verticalPadding = favoritesVerticalPadding,
+                                        verticalPadding = if (iconGrid) 0.dp else favoritesVerticalPadding,
                                     )
                                 }
 
@@ -1739,14 +1749,14 @@ internal fun HomeScreen(
                                         folder = entry,
                                         notificationCount = folderNotifCount,
                                         showIcon = homePrefs.showFavoriteIcons,
-                                        showLabel = homePrefs.showFavoriteLabels,
-                                        fillWidth = fillRowWidth,
+                                        showLabel = homePrefs.showFavoriteLabels && !iconGrid,
+                                        fillWidth = if (iconGrid) false else fillRowWidth,
                                         iconSize = homeIconSize,
                                         onClick = if (sorting) noOp else { { openFolder(entry.id) } },
                                         onLongClick = if (sorting) noOp else { { modals.editingFolderId = entry.id } },
                                         onSwipeAction = if (sorting) noOp else { { modals.editingFolderId = entry.id } },
                                         swipeDirection = if (homePrefs.leftHandMode) -1f else 1f,
-                                        verticalPadding = favoritesVerticalPadding,
+                                        verticalPadding = if (iconGrid) 0.dp else favoritesVerticalPadding,
                                         folderIconStyle = homePrefs.resolvedFolderIconStyle,
                                     )
                                 }
@@ -1755,14 +1765,15 @@ internal fun HomeScreen(
                                     HomeShortcutRow(
                                         entry = entry,
                                         showIcon = homePrefs.showFavoriteIcons,
-                                        showLabel = homePrefs.showFavoriteLabels,
-                                        fillWidth = fillRowWidth,
+                                        showLabel = homePrefs.showFavoriteLabels && !iconGrid,
+                                        showSubtitle = !iconGrid,
+                                        fillWidth = if (iconGrid) false else fillRowWidth,
                                         iconSize = homeIconSize,
                                         onClick = if (sorting) noOp else { { launchHomeShortcut(entry) } },
                                         onLongClick = if (sorting) noOp else { { modals.modalShortcut = entry } },
                                         onSwipeAction = if (sorting) noOp else { { modals.modalShortcut = entry } },
                                         swipeDirection = if (homePrefs.leftHandMode) -1f else 1f,
-                                        verticalPadding = favoritesVerticalPadding,
+                                        verticalPadding = if (iconGrid) 0.dp else favoritesVerticalPadding,
                                     )
                                 }
                             }
@@ -1787,7 +1798,63 @@ internal fun HomeScreen(
                                             null
                                         },
                                     ) {
-                                        renderEntry(entry)
+                                        renderEntry(entry, false)
+                                    }
+                                }
+                            }
+                        } else if (homePrefs.homeFavoritesGrid) {
+                            val gridRows = homeEntries.chunked(4)
+                            items(
+                                items = gridRows,
+                                key = { "home_grid:" + it.first().stableKey },
+                            ) { row ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = contentStartPad, end = contentEndPad),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    row.forEach { entry ->
+                                        Column(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .padding(vertical = 4.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                        ) {
+                                            Box(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                renderEntry(entry, true)
+                                            }
+                                            if (homePrefs.showFavoriteIcons && homePrefs.showFavoriteLabels) {
+                                                val label = when (entry) {
+                                                    is HomeEntry.App -> entry.appInfo.appLabel
+                                                    is HomeEntry.Folder -> entry.name
+                                                    is HomeEntry.Shortcut -> entry.label
+                                                }
+                                                Text(
+                                                    text = label,
+                                                    style = MaterialTheme.typography.labelSmall.copy(
+                                                        shadow = LocalOverlayText.current.shadow,
+                                                    ),
+                                                    color = LocalOverlayText.current.text,
+                                                    modifier = Modifier.clickable {
+                                                        when (entry) {
+                                                            is HomeEntry.App -> launchApp(entry.appInfo, false)
+                                                            is HomeEntry.Folder -> openFolder(entry.id)
+                                                            is HomeEntry.Shortcut -> launchHomeShortcut(entry)
+                                                        }
+                                                    },
+                                                    maxLines = 2,
+                                                    textAlign = TextAlign.Center,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                )
+                                            }
+                                        }
+                                    }
+                                    repeat(4 - row.size) {
+                                        Spacer(modifier = Modifier.weight(1f))
                                     }
                                 }
                             }
@@ -1803,9 +1870,9 @@ internal fun HomeScreen(
                                         .padding(start = contentStartPad, end = contentEndPad),
                                     horizontalArrangement = Arrangement.spacedBy(24.dp),
                                 ) {
-                                    Box(modifier = Modifier.weight(1f)) { renderEntry(pair[0]) }
+                                    Box(modifier = Modifier.weight(1f)) { renderEntry(pair[0], false) }
                                     if (pair.size > 1) {
-                                        Box(modifier = Modifier.weight(1f)) { renderEntry(pair[1]) }
+                                        Box(modifier = Modifier.weight(1f)) { renderEntry(pair[1], false) }
                                     } else {
                                         Spacer(modifier = Modifier.weight(1f))
                                     }
@@ -1821,7 +1888,7 @@ internal fun HomeScreen(
                                         .fillMaxWidth()
                                         .padding(start = contentStartPad, end = contentEndPad),
                                 ) {
-                                    renderEntry(entry)
+                                    renderEntry(entry, false)
                                 }
                             }
                         }
@@ -2111,7 +2178,7 @@ internal fun HomeScreen(
                     inlineNotificationActions = inlineNotificationActions,
                     nowMillis = nowMillis,
                     wideSidePaddingDp = wideLayout.wideSidePaddingDp,
-                    iconSize = (32f * wideLayout.iconScale).dp,
+                    iconSize = homePrefs.resolvedDrawerIconSizeDp(wideLayout.iconScale).dp,
                     twoColumn = wideLayout.twoColumnActive,
                     onAppClick = { launchApp(it, false) },
                     onAppLongClick = { modals.modalApp = it },
@@ -2274,6 +2341,7 @@ internal fun HomeScreen(
                 AreaTextScale(homePrefs.drawerTextScale) {
                     RecentInstallsOverlay(
                         recentApps = appIndex.recentInstalls,
+                        iconSize = homePrefs.resolvedDrawerIconSizeDp(wideLayout.iconScale).dp,
                         showIcons = homePrefs.showDrawerIcons,
                         showLabels = homePrefs.showDrawerLabels,
                         onAppClick = { launchApp(it, false) },
@@ -2310,6 +2378,7 @@ internal fun HomeScreen(
                         assistantSearchEngine = assistantSearchEngine,
                         showIcons = homePrefs.showSearchIcons,
                         showLabels = homePrefs.showSearchLabels,
+                        iconSize = homePrefs.resolvedDrawerIconSizeDp(wideLayout.iconScale).dp,
                         onLaunchApp = { launchApp(it, true) },
                         onLaunchSearchShortcut = launchSearchShortcut,
                         onOpenSheet = modals::open,
