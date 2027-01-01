@@ -114,6 +114,13 @@ internal enum class Setting(
         prefKeys = listOf(PrefsRepository.ICON_PACK_PACKAGE),
         keywordsRes = R.string.settings_keywords_icons,
     ),
+    QUICK_CHIP_LABELS(
+        SettingsSection.STYLE,
+        R.string.settings_quick_chip_labels,
+        R.string.settings_quick_chip_labels_desc,
+        prefKeys = listOf(PrefsRepository.SHOW_QUICK_CHIP_LABELS),
+        keywordsRes = R.string.settings_keywords_quick_chip_labels,
+    ),
     APP_FONT(
         SettingsSection.TEXT,
         R.string.settings_app_font,
@@ -143,6 +150,24 @@ internal enum class Setting(
         R.string.settings_drawer_text_size,
         parent = SEPARATE_TEXT_SIZES,
         prefKeys = listOf(PrefsRepository.DRAWER_TEXT_SIZE_SP),
+    ),
+    SEPARATE_ICON_SIZES(
+        SettingsSection.TEXT,
+        R.string.settings_separate_icon_sizes,
+        R.string.settings_separate_icon_sizes_desc,
+        prefKeys = listOf(PrefsRepository.SEPARATE_ICON_SIZES),
+    ),
+    HOME_ICON_SIZE(
+        SettingsSection.TEXT,
+        R.string.settings_home_icon_size,
+        parent = SEPARATE_ICON_SIZES,
+        prefKeys = listOf(PrefsRepository.HOME_ICON_SIZE_DP),
+    ),
+    DRAWER_ICON_SIZE(
+        SettingsSection.TEXT,
+        R.string.settings_drawer_icon_size,
+        parent = SEPARATE_ICON_SIZES,
+        prefKeys = listOf(PrefsRepository.DRAWER_ICON_SIZE_DP),
     ),
     WALLPAPER(
         SettingsSection.SCREEN,
@@ -244,6 +269,12 @@ internal enum class Setting(
         R.string.settings_favorites_display_mode,
         // The older "show labels" switch is still read while no display mode has been chosen.
         prefKeys = listOf(PrefsRepository.FAVORITES_DISPLAY_MODE, PrefsRepository.SHOW_FAVORITE_LABELS),
+    ),
+    FAVORITES_GRID(
+        SettingsSection.FAVORITES,
+        R.string.settings_favorites_grid,
+        R.string.settings_favorites_grid_desc,
+        prefKeys = listOf(PrefsRepository.HOME_FAVORITES_GRID),
     ),
     FAVORITES_SPACING(
         SettingsSection.FAVORITES,

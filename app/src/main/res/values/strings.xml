@@ -72,6 +72,8 @@
         <item quantity="other">%1$d items on Home</item>
     </plurals>
     <string name="settings_favorites_display_mode">Favorites display mode</string>
+    <string name="settings_favorites_grid">Grid layout for Home favorites</string>
+    <string name="settings_favorites_grid_desc">Arrange Home favorites in a compact icon grid instead of list rows.</string>
     <string name="settings_drawer_display_mode">Drawer display mode</string>
     <string name="settings_search_display_mode">Search display mode</string>
     <string name="favorites_display_default">Default</string>
@@ -184,6 +186,8 @@
     <string name="settings_web_search_engine">Web search engine</string>
     <string name="settings_enable_notif_access">Enable notification access</string>
     <string name="settings_icon_pack">Icon pack</string>
+    <string name="settings_quick_chip_labels">Show quick-chip labels</string>
+    <string name="settings_quick_chip_labels_desc">Show or hide the text on Home quick chips without changing which chips are selected.</string>
     <string name="icon_pack_system_default">System default</string>
     <string name="icon_pack_builtin_outline">Outline (built-in)</string>
     <string name="icon_pack_builtin_outline_desc">Minimalist white outline icons</string>
@@ -211,6 +215,11 @@
     <string name="settings_home_text_size">Home text</string>
     <string name="settings_drawer_text_size">Drawer text</string>
     <string name="settings_text_size_sp_value">%1$d sp</string>
+    <string name="settings_separate_icon_sizes">Separate Home and drawer icon sizes</string>
+    <string name="settings_separate_icon_sizes_desc">Set app icon sizes on Home and in the drawer independently.</string>
+    <string name="settings_home_icon_size">Home icon size</string>
+    <string name="settings_drawer_icon_size">Drawer icon size</string>
+    <string name="settings_icon_size_dp_value">%1$d dp</string>
     <string name="settings_wallpaper_dim">Dim wallpaper</string>
     <string name="settings_off">Off</string>
     <string name="settings_wallpaper_dim_desc">Adds a dark scrim over the wallpaper to improve legibility</string>
@@ -825,6 +834,7 @@
     <string name="settings_keywords_font">typeface, typography, lettering</string>
     <string name="settings_keywords_text_size">bigger, smaller, zoom, scale</string>
     <string name="settings_keywords_icons">outline, monochrome, icons</string>
+    <string name="settings_keywords_quick_chip_labels">quick chips, quick actions, chip text</string>
     <string name="settings_keywords_wallpaper">background, photo, picture</string>
     <string name="settings_keywords_margin">margin, space, indent</string>
     <string name="settings_keywords_clock_format">24 hours, 12 hours, 24h, 12h, AM, PM</string>

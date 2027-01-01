@@ -30,8 +30,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.bonfiglioalessio.openlauncher.R
+import io.github.bonfiglioalessio.openlauncher.data.model.MAX_AREA_ICON_SIZE_DP
 import io.github.bonfiglioalessio.openlauncher.data.model.MAX_TEXT_SCALE_PERCENT
 import io.github.bonfiglioalessio.openlauncher.data.model.MAX_WALLPAPER_DIM_PERCENT
+import io.github.bonfiglioalessio.openlauncher.data.model.MIN_AREA_ICON_SIZE_DP
 import io.github.bonfiglioalessio.openlauncher.data.model.MIN_TEXT_SCALE_PERCENT
 import io.github.bonfiglioalessio.openlauncher.data.model.MIN_WALLPAPER_DIM_PERCENT
 import io.github.bonfiglioalessio.openlauncher.data.model.MIN_WALLPAPER_NIGHT_DIM_PERCENT
@@ -39,6 +41,7 @@ import io.github.bonfiglioalessio.openlauncher.data.model.formatTimeOfDayMinutes
 import io.github.bonfiglioalessio.openlauncher.ui.components.LocalAppLocale
 import io.github.bonfiglioalessio.openlauncher.ui.home.MAX_LIST_SIDE_PADDING_DP
 import io.github.bonfiglioalessio.openlauncher.ui.home.MIN_LIST_SIDE_PADDING_DP
+import io.github.bonfiglioalessio.openlauncher.ui.home.rememberWideLayoutInfo
 import io.github.bonfiglioalessio.openlauncher.util.openWallpaperPicker
 import kotlin.math.roundToInt
 
@@ -48,12 +51,14 @@ internal fun AppearancePage(ui: SettingsUi) {
     ThemeRow(ui)
     DynamicColorRow(ui)
     IconPackRow(ui)
+    QuickChipLabelsRow(ui)
 
     SectionDivider()
     SectionHeader(SettingsSection.TEXT)
     AppFontRow(ui)
     TextSizeRow(ui)
     SeparateTextSizesRows(ui)
+    SeparateIconSizesRows(ui)
 
     SectionDivider()
     SectionHeader(SettingsSection.SCREEN)
@@ -95,6 +100,15 @@ private fun IconPackRow(ui: SettingsUi) {
         setting = Setting.ICON_PACK,
         subtitle = iconPackLabel(ui),
         onClick = { ui.open(SettingsSheet.IconPack) },
+    )
+}
+
+@Composable
+private fun QuickChipLabelsRow(ui: SettingsUi) {
+    SettingsToggle(
+        setting = Setting.QUICK_CHIP_LABELS,
+        checked = ui.homePrefs.showQuickChipLabels,
+        onCheckedChange = { show -> ui.save { setShowQuickChipLabels(show) } },
     )
 }
 
@@ -159,6 +173,69 @@ private fun SeparateTextSizesRows(ui: SettingsUi) {
             },
         )
     }
+}
+
+@Composable
+private fun SeparateIconSizesRows(ui: SettingsUi) {
+    val prefs = ui.homePrefs
+    val wideLayout = rememberWideLayoutInfo(
+        twoColumnLayout = prefs.twoColumnLayout,
+        allowHomeRotation = prefs.allowHomeRotation,
+        sidePaddingOffsetDp = prefs.homeSidePaddingOffsetDp,
+    )
+    SettingsToggle(
+        setting = Setting.SEPARATE_ICON_SIZES,
+        checked = prefs.separateIconSizes,
+        onCheckedChange = { enabled ->
+            val homeSizeDp = prefs.resolvedHomeIconSizeDp(wideLayout.iconScale)
+            val drawerSizeDp = prefs.resolvedDrawerIconSizeDp(wideLayout.iconScale)
+            ui.save { setSeparateIconSizes(enabled, homeSizeDp, drawerSizeDp) }
+        },
+    )
+    if (prefs.separateIconSizes) {
+        var homeSlider by remember(prefs.homeIconSizeDp) {
+            mutableFloatStateOf(prefs.homeIconSizeDp.toFloat())
+        }
+        var drawerSlider by remember(prefs.drawerIconSizeDp) {
+            mutableFloatStateOf(prefs.drawerIconSizeDp.toFloat())
+        }
+        IconSizeDpSlider(
+            setting = Setting.HOME_ICON_SIZE,
+            value = homeSlider,
+            onValueChange = { homeSlider = it },
+            onValueChangeFinished = {
+                val sizeDp = homeSlider.roundToInt()
+                ui.save { setHomeIconSizeDp(sizeDp) }
+            },
+        )
+        IconSizeDpSlider(
+            setting = Setting.DRAWER_ICON_SIZE,
+            value = drawerSlider,
+            onValueChange = { drawerSlider = it },
+            onValueChangeFinished = {
+                val sizeDp = drawerSlider.roundToInt()
+                ui.save { setDrawerIconSizeDp(sizeDp) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun IconSizeDpSlider(
+    setting: Setting,
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    onValueChangeFinished: () -> Unit,
+) {
+    SettingsSliderRow(
+        setting = setting,
+        valueLabel = stringResource(R.string.settings_icon_size_dp_value, value.roundToInt()),
+        value = value,
+        onValueChange = onValueChange,
+        onValueChangeFinished = onValueChangeFinished,
+        valueRange = MIN_AREA_ICON_SIZE_DP.toFloat()..MAX_AREA_ICON_SIZE_DP.toFloat(),
+        steps = (MAX_AREA_ICON_SIZE_DP - MIN_AREA_ICON_SIZE_DP) / 2 - 1,
+    )
 }
 
 @Composable

@@ -37,6 +37,7 @@ internal fun HomePage(ui: SettingsUi) {
     ShowFavoritesOnHomeRow(ui)
     ManageFavoritesRow(ui)
     FavoritesDisplayModeRow(ui)
+    FavoritesGridRow(ui)
     FavoritesSpacingRow(ui)
 
     SectionDivider()
@@ -163,6 +164,15 @@ private fun FavoritesDisplayModeRow(ui: SettingsUi) {
         setting = Setting.FAVORITES_DISPLAY_MODE,
         subtitle = favoritesDisplayModeLabel(ui.homePrefs.resolvedFavoritesDisplayMode),
         onClick = { ui.open(SettingsSheet.FavoritesDisplayMode) },
+    )
+}
+
+@Composable
+private fun FavoritesGridRow(ui: SettingsUi) {
+    SettingsToggle(
+        setting = Setting.FAVORITES_GRID,
+        checked = ui.homePrefs.homeFavoritesGrid,
+        onCheckedChange = { enabled -> ui.save { setHomeFavoritesGrid(enabled) } },
     )
 }
 

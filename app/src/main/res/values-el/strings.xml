@@ -72,6 +72,8 @@
         <item quantity="other">%1$d στοιχεία στην Αρχική</item>
     </plurals>
     <string name="settings_favorites_display_mode">Τρόπος εμφάνισης αγαπημένων</string>
+    <string name="settings_favorites_grid">Πλέγμα αγαπημένων στην Αρχική</string>
+    <string name="settings_favorites_grid_desc">Εμφανίστε τα αγαπημένα της Αρχικής σε συμπαγές πλέγμα αντί για λίστα.</string>
     <string name="settings_drawer_display_mode">Τρόπος εμφάνισης συρταριού</string>
     <string name="settings_search_display_mode">Τρόπος εμφάνισης αναζήτησης</string>
     <string name="favorites_display_default">Προεπιλογή</string>
@@ -184,6 +186,8 @@
     <string name="settings_web_search_engine">Μηχανή αναζήτησης ιστού</string>
     <string name="settings_enable_notif_access">Ενεργοποίηση πρόσβασης ειδοποιήσεων</string>
     <string name="settings_icon_pack">Πακέτο εικονιδίων</string>
+    <string name="settings_quick_chip_labels">Εμφάνιση ετικετών γρήγορων chip</string>
+    <string name="settings_quick_chip_labels_desc">Εμφανίστε ή αποκρύψτε το κείμενο στα γρήγορα chip της Αρχικής χωρίς να αλλάξετε τις επιλογές.</string>
     <string name="icon_pack_system_default">Προεπιλογή συστήματος</string>
     <string name="icon_pack_builtin_outline">Περίγραμμα (ενσωματωμένο)</string>
     <string name="icon_pack_builtin_outline_desc">Μινιμαλιστικά λευκά εικονίδια περιγράμματος</string>
@@ -211,6 +215,11 @@
     <string name="settings_home_text_size">Κείμενο Αρχικής</string>
     <string name="settings_drawer_text_size">Κείμενο συρταριού</string>
     <string name="settings_text_size_sp_value">%1$d sp</string>
+    <string name="settings_separate_icon_sizes">Ξεχωριστά μεγέθη εικονιδίων για Αρχική και συρτάρι</string>
+    <string name="settings_separate_icon_sizes_desc">Ορίστε ξεχωριστά το μέγεθος των εικονιδίων στην Αρχική και στο συρτάρι.</string>
+    <string name="settings_home_icon_size">Μέγεθος εικονιδίων Αρχικής</string>
+    <string name="settings_drawer_icon_size">Μέγεθος εικονιδίων συρταριού</string>
+    <string name="settings_icon_size_dp_value">%1$d dp</string>
     <string name="settings_wallpaper_dim">Σκούρυνση ταπετσαρίας</string>
     <string name="settings_off">Ανενεργό</string>
     <string name="settings_wallpaper_dim_desc">Προσθέτει ένα σκούρο πέπλο πάνω από την ταπετσαρία για καλύτερη αναγνωσιμότητα</string>
@@ -828,6 +837,7 @@
     <string name="settings_keywords_font">γραμματοσειρά, τυπογραφία, font</string>
     <string name="settings_keywords_text_size">μεγάλο, μικρό, ζουμ, κλίμακα</string>
     <string name="settings_keywords_icons">outline, μονόχρωμο, περίγραμμα</string>
+    <string name="settings_keywords_quick_chip_labels">γρήγορα chip, γρήγορες ενέργειες, κείμενο chip</string>
     <string name="settings_keywords_wallpaper">φόντο, φωτογραφία, εικόνα</string>
     <string name="settings_keywords_margin">περιθώριο, κενό, εσοχή</string>
     <string name="settings_keywords_clock_format">24 ώρες, 12 ώρες, 24h, 12h, πμ, μμ</string>
